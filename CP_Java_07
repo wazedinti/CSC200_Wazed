@@ -1,0 +1,37 @@
+public class TypeConversion {
+    public static void main(String[] args) {
+
+        // Widening (Implicit Conversion)
+        int intVar1 = 100;                 // int = 4 bytes
+        double doubleVar1 = intVar1 + 2.00; // double = 8 bytes
+
+        System.out.println("Widening (Implicit Conversion):");
+        System.out.println("Integer value: " + intVar1 + " | Size: " + Integer.BYTES + " bytes");
+        System.out.println("Result after implicit conversion from int to double: " + doubleVar1 + " | Size: " + Double.BYTES + " bytes");
+
+        // Narrowing (Explicit Conversion / Type Casting)
+        double doubleVar2 = 99.99;          // double = 8 bytes
+        double noCast = doubleVar2 + 1;     // still double
+        int withCast = (int) doubleVar2 + 1; // int = 4 bytes
+
+        System.out.println("\nNarrowing (Explicit Conversion):");
+        System.out.println("Double value: " + doubleVar2 + " | Size: " + Double.BYTES + " bytes");
+        System.out.println("Result after calculate without conversion: " + noCast + " | Size: " + Double.BYTES + " bytes");
+        System.out.println("Result after explicit conversion from double to int: " + withCast + " | Size: " + Integer.BYTES + " bytes");
+
+        // Conversion between char and int
+        char letter = 'A';         // char = 2 bytes (UTF-16)
+        int asciiValue = letter;   // implicit char -> int
+
+        System.out.println("\nChar to Int Conversion:");
+        System.out.println("Character: " + letter + " | Size: " + Character.BYTES + " bytes");
+        System.out.println("ASCII value: " + asciiValue + " | Size: " + Integer.BYTES + " bytes");
+
+        int number = 66;                   // int = 4 bytes
+        char convertedChar = (char) number; // explicit int -> char
+
+        System.out.println("\nInt to Char Conversion:");
+        System.out.println("Integer: " + number + " | Size: " + Integer.BYTES + " bytes");
+        System.out.println("Converted to char: " + convertedChar + " | Size: " + Character.BYTES + " bytes");
+    }
+}
